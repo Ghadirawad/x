@@ -1,0 +1,11 @@
+<button
+    id="like_btn_{{ post_pk }}"
+    class="action"
+    mix-patch="/api-toggle-like/{{ post_pk }}"
+>
+    {% if is_liked %}
+        <i class="fa-solid fa-heart"></i> {{ post_total_likes }}
+    {% else %}
+        <i class="fa-regular fa-heart"></i> {{ post_total_likes }}
+    {% endif %}
+</button>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin • Posts</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body class="admin-layout">
+<header class="admin-topbar">
+    <div class="admin-topbar-left">
+        <div class="admin-logo-circle small">
+            <span class="admin-logo-x">X</span>
+        </div>
+        <span class="admin-topbar-title">Admin</span>
+    </div>
+    <div class="admin-topbar-right">
+        <span class="admin-topbar-user">
+            {{ admin.user_first_name }} (admin)
+        </span>
+        <a href="{{ url_for('admin_users') }}" class="admin-topbar-link">Users</a>
+        <a href="{{ url_for('admin_posts') }}" class="admin-topbar-link active">Posts</a>
+        <a href="{{ url_for('get_data_from_sheet') }}" class="admin-topbar-link">Sync languages</a>
+        <a href="{{ url_for('admin_logout') }}" class="admin-topbar-link danger">Logout</a>
+    </div>
+</header>
+
+<main class="admin-main">
+    <section class="admin-panel">
+        <h1 class="admin-panel-title">Posts</h1>
+        <p class="admin-panel-subtitle">Block or unblock posts that break the rules.</p>
+
+        <div class="admin-table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Post</th>
+                        <th>User</th>
+                        <th>Status</th>
+                        <th class="t-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in posts %}
+                    <tr class="{{ 'is-blocked' if p.post_is_blocked == 1 else '' }}">
+                        <td class="admin-post-text">{{ p.post_message }}</td>
+                        <td>{{ p.user_first_name }} (@{{ p.user_username }}) – {{ p.user_email }}</td>
+                        <td>
+                            {% if p.post_is_blocked == 1 %}
+                                <span class="chip chip-red">Blocked</span>
+                            {% else %}
+                                <span class="chip chip-green">Visible</span>
+                            {% endif %}
+                        </td>
+                        <td class="t-center">
+                            <form method="POST" action="{{ url_for('admin_toggle_post_block', post_pk=p.post_pk) }}">
+                                <button type="submit"
+                                        class="admin-btn-secondary {{ 'danger' if p.post_is_blocked == 0 else '' }}">
+                                    {{ 'Block' if p.post_is_blocked == 0 else 'Unblock' }}
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

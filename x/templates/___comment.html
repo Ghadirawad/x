@@ -1,0 +1,29 @@
+<div class="comment d-flex a-items-start gap-2 py-2">
+    {% set avatar = comment.user_avatar_path or 'default_avatar.png' %}
+
+    {% if avatar.startswith('http') %}
+        <img
+            src="{{ avatar }}"
+            alt="Profile Picture"
+            class="w-8 h-8 rounded-full"
+        >
+    {% else %}
+        <img
+            src="{{ url_for('static', filename='avatars/' ~ avatar) }}"
+            alt="Profile Picture"
+            class="w-8 h-8 rounded-full"
+        >
+    {% endif %}
+
+    <div class="comment-body">
+        <div class="comment-header">
+            <span class="name">
+                {{ comment.user_first_name }} {{ comment.user_last_name }}
+            </span>
+            <span class="handle">@{{ comment.user_username }}</span>
+        </div>
+        <p class="text text-80">
+            {{ comment.comment_message }}
+        </p>
+    </div>
+</div>

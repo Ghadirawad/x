@@ -1,0 +1,19 @@
+<div id="profile-avatar" class="profile-avatar">
+  {% set avatar = user.user_avatar_path or 'default_avatar.png' %}
+
+  {% if avatar.startswith('http') %}
+    {# Remote URL avatar (iran.liara) #}
+    <img
+      src="{{ avatar }}"
+      alt="{{ user.user_first_name or 'User' }} avatar"
+      class="profile-avatar__img"
+    >
+  {% else %}
+    {# Local file in static/avatars #}
+    <img
+      src="{{ url_for('static', filename='avatars/' ~ avatar) }}"
+      alt="{{ user.user_first_name or 'User' }} avatar"
+      class="profile-avatar__img"
+    >
+  {% endif %}
+</div>

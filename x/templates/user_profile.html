@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ profile_user.user_first_name }} (@{{ profile_user.user_username }}) • Fresh News</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+    <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body class="admin-layout"> {# reuse dark layout body #}
+
+<header class="admin-topbar">
+    <div class="admin-topbar-left">
+        <a href="{{ url_for('home') }}" class="admin-topbar-link">Home</a>
+        <span class="admin-topbar-title">@{{ profile_user.user_username }}</span>
+    </div>
+    <div class="admin-topbar-right">
+        {% if user and user.user_pk == profile_user.user_pk %}
+            <a href="{{ url_for('profile') }}" class="admin-topbar-link">Edit profile</a>
+        {% else %}
+            {% if user %}
+                {% set target_user_pk = profile_user.user_pk %}
+                {% include "___follow_button.html" with context %}
+            {% endif %}
+        {% endif %}
+    </div>
+</header>
+
+<main class="admin-main">
+    <section class="admin-panel" style="max-width: 720px;">
+        <div class="d-flex a-items-center mb-4 gap-3">
+            {% set avatar = profile_user.user_avatar_path or 'default_avatar.png' %}
+
+            {% if avatar.startswith('http') %}
+              <img
+                src="{{ avatar }}"
+                class="w-16 h-16 rounded-full"
+                alt="{{ profile_user.user_first_name }} avatar"
+              >
+            {% else %}
+              <img
+                src="{{ url_for('static', filename='avatars/' ~ avatar) }}"
+                class="w-16 h-16 rounded-full"
+                alt="{{ profile_user.user_first_name }} avatar"
+              >
+            {% endif %}
+            
+            
+            <div>
+                <h1 class="admin-panel-title">
+                    {{ profile_user.user_first_name }} {{ profile_user.user_last_name }}
+                </h1>
+                <p class="text-80">@{{ profile_user.user_username }}</p>
+                <p class="text-80 mt-1">
+                    <strong>{{ following_count }}</strong> <span class="text-70">Following</span>
+                    &nbsp;&nbsp;
+                    <strong>{{ followers_count }}</strong> <span class="text-70">Followers</span>
+                </p>
+            </div>
+        </div>
+
+        <hr class="mb-3" style="border-color:#2f3336">
+
+        {% if tweets %}
+            {% for tweet in tweets %}
+                {% include "_tweet.html" %}
+            {% endfor %}
+        {% else %}
+            <p class="text-80">This user has not posted anything yet.</p>
+        {% endif %}
+    </section>
+</main>
+
+</body>
+</html>

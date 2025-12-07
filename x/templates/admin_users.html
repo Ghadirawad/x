@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin • Users</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body class="admin-layout">
+<header class="admin-topbar">
+    <div class="admin-topbar-left">
+        <div class="admin-logo-circle small">
+            <span class="admin-logo-x">X</span>
+        </div>
+        <span class="admin-topbar-title">Admin</span>
+    </div>
+    <div class="admin-topbar-right">
+        <span class="admin-topbar-user">
+            {{ admin.user_first_name }} (admin)
+        </span>
+        <a href="{{ url_for('admin_users') }}" class="admin-topbar-link active">Users</a>
+        <a href="{{ url_for('admin_posts') }}" class="admin-topbar-link">Posts</a>
+        <a href="{{ url_for('get_data_from_sheet') }}" class="admin-topbar-link">Sync languages</a>
+        <a href="{{ url_for('admin_logout') }}" class="admin-topbar-link danger">Logout</a>
+    </div>
+</header>
+
+<main class="admin-main">
+    <section class="admin-panel">
+        <h1 class="admin-panel-title">Users</h1>
+        <p class="admin-panel-subtitle">Block or unblock accounts. Blocked users cannot sign in.</p>
+
+        <div class="admin-table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Username</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                        <th class="t-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr class="{{ 'is-blocked' if u.user_is_blocked == 1 else '' }}">
+                        <td>{{ u.user_email }}</td>
+                        <td>@{{ u.user_username }}</td>
+                        <td>{{ u.user_first_name }} {{ u.user_last_name }}</td>
+                        <td>
+                            {% if u.user_is_blocked == 1 %}
+                                <span class="chip chip-red">Blocked</span>
+                            {% else %}
+                                <span class="chip chip-green">Active</span>
+                            {% endif %}
+                        </td>
+                        <td class="t-center">
+                            <form method="POST" action="{{ url_for('admin_toggle_user_block', user_pk=u.user_pk) }}">
+                                <button type="submit"
+                                        class="admin-btn-secondary {{ 'danger' if u.user_is_blocked == 0 else '' }}">
+                                    {{ 'Block' if u.user_is_blocked == 0 else 'Unblock' }}
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

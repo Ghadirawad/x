@@ -1,0 +1,104 @@
+<article id="post_{{ tweet.post_pk }}" class="post" mix-fade-in="5000">
+    {# AVATAR #}
+    <div class="post-avatar">
+        {% set avatar = tweet.user_avatar_path or 'default_avatar.png' %}
+
+        {% if avatar.startswith('http') %}
+            {# Remote URL avatar (iran.liara) #}
+            <img
+                src="{{ avatar }}"
+                alt="Profile Picture"
+                class="w-8 h-8 rounded-full"
+            >
+        {% else %}
+        {# Local avatar file in static/avatars #}
+            <img
+                src="{{ url_for('static', filename='avatars/' ~ avatar) }}"
+                alt="Profile Picture"
+                class="w-8 h-8 rounded-full"
+            >
+        {% endif %}
+    </div>
+
+    <div class="post-content">
+        <div class="post-header">
+            <a href="{{ url_for('view_user_profile', user_username=tweet.user_username) }}" class="no-underline text-90">
+                <span class="name">
+                    {{ tweet.user_first_name }} {{ tweet.user_last_name }}
+                </span>
+                <span class="handle">@{{ tweet.user_username }}</span>
+            </a>
+            <span class="time"> · 1d</span>
+        </div>
+
+        {# NORMAL TEXT VIEW #}
+        <p class="text"
+           id="post_text_{{ tweet.post_pk }}"
+           data-message="{{ tweet.post_message | e }}">
+            {{ tweet.post_message }}
+        </p>
+
+        {# INLINE EDIT AREA (HIDDEN BY DEFAULT) #}
+        <div id="edit_form_{{ tweet.post_pk }}" class="d-none">
+            <textarea id="edit_text_{{ tweet.post_pk }}" class="w-full p-2 rounded border">{{ tweet.post_message }}</textarea>
+            <div class="mt-2 flex gap-2">
+                <button type="button"
+                        class="px-3 py-1 rounded bg-c-black text-c-white"
+                        onclick="submitEditPost('{{ tweet.post_pk }}')">
+                    Save
+                </button>
+                <button type="button"
+                        class="px-3 py-1 rounded border"
+                        onclick="cancelEditPost('{{ tweet.post_pk }}')">
+                    Cancel
+                </button>
+            </div>
+        </div>
+
+        {# OPTIONAL POST IMAGE (NOT AVATAR!) #}
+        {% if tweet.post_image_path %}
+            <div class="mt-2">
+                <img
+                    src="{{ url_for('static', filename='images/' ~ tweet.post_image_path) }}"
+                    alt="Post image"
+                    class="w-full rounded"
+                >
+            </div>
+        {% endif %}
+
+        <div class="post-actions">
+            {# COMMENT BUTTON WITH COUNT #}
+            <span class="action" onclick="toggleComments('{{ tweet.post_pk }}')">
+                <i class="fa-regular fa-comment"></i>
+                <span id="comments_count_{{ tweet.post_pk }}">
+                    {{ tweet.comments_count if tweet.comments_count is defined else 0 }}
+                </span>
+            </span>
+
+            <span class="action"><i class="fa-solid fa-retweet"></i> 5</span>
+
+            {# LIKE BUTTON #}
+            {% set post_pk = tweet.post_pk %}
+            {% set post_total_likes = tweet.post_total_likes %}
+            {% set is_liked = tweet.is_liked if 'is_liked' in tweet else False %}
+            {% include "___like_button.html" %}
+
+            <span class="action"><i class="fa-solid fa-chart-simple"></i> 230</span>
+            <span class="action"><i class="fa-solid fa-share"></i></span>
+
+            {# EDIT / DELETE ONLY FOR OWNER #}
+            {% set current_user = session.get('user') %}
+            {% if current_user and current_user['user_pk'] == tweet.post_user_fk %}
+                <span class="action" onclick="startEditPost('{{ tweet.post_pk }}')">
+                    <i class="fa-regular fa-pen-to-square"></i>
+                </span>
+                <span class="action" onclick="deletePost('{{ tweet.post_pk }}')">
+                    <i class="fa-regular fa-trash-can"></i>
+                </span>
+            {% endif %}
+        </div>
+
+        {# COMMENTS CONTAINER (LOADED ON DEMAND) #}
+        <div id="comments_{{ tweet.post_pk }}" class="mt-2 d-none"></div>
+    </div>
+</article>

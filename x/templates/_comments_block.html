@@ -1,0 +1,19 @@
+<div class="comments-block border-t mt-2 pt-2">
+    <div id="comments_list_{{ post_pk }}">
+        {% if comments %}
+            {% for comment in comments %}
+                {% set comment = comment %}
+                {% include "___comment.html" %}
+            {% endfor %}
+        {% else %}
+            <p class="text-c-gray:+20 text-70">No comments yet. Be the first to reply.</p>
+        {% endif %}
+    </div>
+
+    <div class="mt-2 d-flex gap-2">
+        <textarea id="comment_input_{{ post_pk }}" class="w-full p-2 rounded border" placeholder="Post your reply"></textarea>
+            <button type="button" class="comment-btn" onclick="submitComment('{{ post_pk }}')">
+              Comment
+            </button>     
+    </div>
+</div>

@@ -1,0 +1,74 @@
+<h1>
+    PROFILE
+</h1>
+
+<form class="x-dialog__form" action="{{ url_for('api_update_profile') }}" mix-post autocomplete="off">
+    <div>
+        <label for="user_email">
+        <span>Email</span>
+        </label>
+        <input name="user_email" id="user_email" type="text" mix-check="{{ x.REGEX_EMAIL }}" value="{{ user.user_email }}">
+    </div>
+    <div>
+        <label for="user_username">
+        <span>Username</span> - {{ x.USER_USERNAME_MIN }} to {{ x.USER_USERNAME_MAX }} characters
+        </label>
+        <input name="user_username" id="user_username" type="text" mix-check="{{ x.REGEX_USER_USERNAME }}" value="{{ user.user_username }}">
+    </div>
+    <div>
+        <label for="user_first_name">
+        <span>User first name</span> - {{ x.USER_FIRST_NAME_MIN }} to {{ x.USER_FIRST_NAME_MAX }} characters
+        </label>
+        <input name="user_first_name" id="user_first_name" type="text" mix-check="{{ x.REGEX_USER_USERNAME }}" value="{{ user.user_first_name }}">
+    </div>            
+    <button class="x-dialog__btn" 
+    mix-default="Update profile" 
+    mix-await="Updating profile ...">
+        Update profile
+    </button>
+</form>
+
+<section class="x-profile">
+
+    {# Avatar preview #}
+    {% include "_profile_avatar.html" %}
+
+    {# Upload-form #}
+   <form
+      action="/api-update-avatar"
+      method="POST"
+      mix-post
+      enctype="multipart/form-data"
+      class="x-dialog__form mt-3">
+    <label for="user_avatar">Change avatar</label>
+
+    <input
+        type="file"
+        name="user_avatar"
+        id="user_avatar"
+        accept="image/*"
+        class="x-input">
+      <button class="x-dialog__btn" mix-default="Update avatar" mix-await="Updating...">
+        Update avatar
+      </button>
+  </form>
+  <form
+  action="/api-delete-avatar"
+  method="POST"
+  mix-post
+  class="x-dialog__form mt-2">
+  <button class="x-dialog__btn x-dialog__btn--secondary">
+    Delete avatar
+  </button>
+</form>
+</section>
+<form action="{{ url_for('delete_account') }}"
+      method="POST"
+      onsubmit="return confirm('Are you sure you want to delete your account? This cannot be undone.');">
+    <button type="submit"
+            class="px-4 py-2 mt-4 rounded-full border border-red-600 text-red-600 hover:bg-red-600 hover:text-white">
+        Delete account
+    </button>
+</form>
+
+

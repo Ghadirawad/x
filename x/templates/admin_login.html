@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin login • X</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body class="admin-layout admin-login-bg">
+    <main class="admin-center">
+        <div class="admin-card admin-login-card">
+            <div class="admin-logo-circle">
+                <span class="admin-logo-x">X</span>
+            </div>
+            <h1 class="admin-title">Admin sign in</h1>
+            <p class="admin-subtitle">Manage users, posts and languages.</p>
+
+            {% if error %}
+                <p class="admin-error">{{ error }}</p>
+            {% endif %}
+
+            <form method="POST" class="admin-form">
+                <label class="admin-label">
+                    Email
+                    <input type="email" name="email" required class="admin-input">
+                </label>
+
+                <label class="admin-label">
+                    Password
+                    <input type="password" name="password" required class="admin-input">
+                </label>
+
+                <button type="submit" class="admin-btn-primary mt-3">
+                    Sign in
+                </button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

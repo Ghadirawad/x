@@ -1,0 +1,43 @@
+
+
+    {% if suggestions and suggestions|length > 0 %}
+        {% for suggestion in suggestions %}
+        <div class="d-flex a-items-center mb-3">
+
+            {% set avatar = suggestion.user_avatar_path or 'default_avatar.png' %}
+
+            {% if avatar.startswith('http') %}
+              <img
+                src="{{ avatar }}"
+                class="w-8 h-8 rounded-full"
+                alt="Profile Picture"
+              >
+            {% else %}
+              <img
+                src="{{ url_for('static', filename='avatars/' ~ avatar) }}"
+                class="w-8 h-8 rounded-full"
+                alt="Profile Picture"
+              >
+            {% endif %}
+            
+
+
+            <div class="w-full ml-2">
+                <p class="text-90">
+                    <a href="{{ url_for('view_user_profile', user_username=suggestion.user_username) }}" class="no-underline text-90">
+                        {{ suggestion.user_first_name }} {{ suggestion.user_last_name }}
+                        <span class="text-c-gray:+20 text-70">@{{ suggestion.user_username }}</span>
+                     </a>
+                 </p>
+            </div>
+                
+
+            {% set target_user_pk = suggestion.user_pk %}
+            {% set is_following = suggestion.is_following if 'is_following' in suggestion else False %}
+            {% include "___follow_button.html" %}
+
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-c-gray:+20 text-80">No suggestions right now.</p>
+    {% endif %}

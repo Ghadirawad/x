@@ -1,0 +1,6 @@
+<button
+    class="follow-btn {{ 'following' if is_following else '' }}"
+    onclick="toggleFollow('{{ target_user_pk }}', this)"
+>
+    {{ 'Following' if is_following else 'Follow' }}
+</button>
